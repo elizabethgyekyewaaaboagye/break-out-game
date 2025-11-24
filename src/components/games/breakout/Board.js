@@ -89,11 +89,10 @@ export default function Board() {
         id="canvas"
         ref={canvasRef}
         onMouseMove={(event) =>
-        (paddleProps.x =
-          event.clientX -
-          (window.innerWidth < 900 ? 10 : (window.innerWidth * 20) / 200) -
-          paddleProps.width / 2 -
-          10)
+          (paddleProps.x =
+            event.clientX -
+            event.target.getBoundingClientRect().left -
+            paddleProps.width / 2)
         }
         height="500"
         width={
